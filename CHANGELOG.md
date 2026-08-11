@@ -1,3 +1,17 @@
+## v0.3.0 Silver Layer DDL, Load Procedure & Quality Checks (11th August 2026)
+
+- Added `ddl_silver.sql`, defining the six `silver` schema tables, each with a `dwh_create_date` audit column
+- Added `proc_load_silver.sql`, a stored procedure (`silver.load_silver`) that cleanses, standardizes, and loads data from `bronze` into `silver`
+- Implemented data cleansing: trimming whitespace, deduplicating customer records, standardizing marital status/gender/product line/country values, and defaulting unmapped values to `n/a`
+- Derived `cat_id` and reformatted `prd_key` in `crm_prd_info` to support joins with `erp_px_cat_g1v2` and `crm_sales_details`
+- Derived `prd_end_dt` using `LEAD()` to infer product validity periods
+- Converted `sls_order_dt`, `sls_ship_dt`, and `sls_due_dt` from raw integers to proper `DATE` values, with invalid dates set to `NULL`
+- Recalculated `sls_sales` and `sls_price` where the original values were missing or inconsistent
+- Added error handling (`TRY`/`CATCH`) and per-table load timing to the load procedure
+- Added `tests/quality_check_silver.sql` to validate primary key integrity, whitespace, value ranges, and cross-field consistency across the silver layer
+- Added `docs/data_flow.png` and `docs/integration_model.png` diagrams
+- Updated project structure
+
 ## v0.2.0 Bronze Layer DDL & Load Procedure (8th August 2026)
 
 - Added `ddl_bronze.sql`, defining the six `bronze` schema tables
