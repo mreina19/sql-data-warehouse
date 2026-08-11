@@ -5,8 +5,12 @@ It performs the following actions:
     -Uses the `BULK INSERT` command to load data from the csv Files to the bronze tables.
 
 Usage example:
+	USE DataWarehouse;
     EXEC bronze.load_bronze;
 */
+
+USE DataWarehouse;
+GO
 
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
@@ -27,6 +31,8 @@ BEGIN
 		PRINT '------------------------------';
 		PRINT 'Loading CRM Tables';
 		PRINT '------------------------------';
+
+		--bronze.crm_cust_info table
 
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.crm_cust_info';
@@ -49,6 +55,8 @@ BEGIN
 		PRINT '>> Load duration: ' + CAST(DATEDIFF(millisecond, @start_time, @end_time) AS NVARCHAR) + ' milliseconds';
 		PRINT '------------------------------';
 
+		--bronze.crm_prd_info table
+
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.crm_prd_info';
 		TRUNCATE TABLE bronze.crm_prd_info;
@@ -64,6 +72,8 @@ BEGIN
 		SET @end_time = GETDATE();
 		PRINT '>> Load duration: ' + CAST(DATEDIFF(millisecond, @start_time, @end_time) AS NVARCHAR) + ' milliseconds';
 		PRINT '------------------------------';
+
+		--bronze.crm_sales_details table
 
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.crm_sales_details';
@@ -85,6 +95,8 @@ BEGIN
 		PRINT 'Loading ERP Tables';
 		PRINT '------------------------------';
 
+		--bronze.erp_cust_az12 table
+
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.erp_cust_az12';
 		TRUNCATE TABLE bronze.erp_cust_az12;
@@ -101,6 +113,8 @@ BEGIN
 		PRINT '>> Load duration: ' + CAST(DATEDIFF(millisecond, @start_time, @end_time) AS NVARCHAR) + ' milliseconds';
 		PRINT '------------------------------';
 
+		--bronze.erp_loc_a101 table
+
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.erp_loc_a101';
 		TRUNCATE TABLE bronze.erp_loc_a101;
@@ -116,6 +130,8 @@ BEGIN
 		SET @end_time = GETDATE();
 		PRINT '>> Load duration: ' + CAST(DATEDIFF(millisecond, @start_time, @end_time) AS NVARCHAR) + ' milliseconds';
 		PRINT '------------------------------';
+
+		--bronze.erp_px_cat_g1v2
 
 		SET @start_time = GETDATE();
 		PRINT '>> Truncating Table: bronze.erp_px_cat_g1v2';
