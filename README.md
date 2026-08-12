@@ -1,5 +1,5 @@
-This project is going to demonstrate a data warehousing and analytics solution, from building a data warehouse to generating actionable insights. 
-It will highlight the industry's best practices in data engineering and analytics.
+This project demonstrates a modern data warehousing solution, consolidating raw CRM and ERP data into a clean, business-ready SQL Server data warehouse.
+It highlights industry best practices in data engineering, including ETL pipeline design, data cleansing, and dimensional modeling.
 
 See [CHANGELOG.md](CHANGELOG.md) for project history.
 
@@ -7,6 +7,7 @@ See [CHANGELOG.md](CHANGELOG.md) for project history.
 ## Data Architecture
 
 The data architecture for this project will follow Medallion Architecture **Bronze**, **Silver**, and **Gold** layers:
+
 ![Data Architecture](docs/data_architecture.png)
 
 1. **Bronze Layer**: Stores raw data as-is from the source systems. Data will be ingested from CSV Files into SQL Server Database.
@@ -14,14 +15,19 @@ The data architecture for this project will follow Medallion Architecture **Bron
 3. **Gold Layer**: Houses business-ready data modeled into a star schema required for reporting and analytics.
 
 ### Data Flow
+
 ![Data Flow](docs/data_flow.png)
 
 ### Data Integration
+
 The diagram below shows how the CRM and ERP source tables relate to one another:
+
 ![Data Integration](docs/data_integration.png)
 
 ### Data Model
+
 The Gold layer is structured as a star schema, with `gold.fact_sales` at the center connected to `gold.dim_customers` and `gold.dim_products`:
+
 ![Data Model](docs/data_model.png)
 
 See [docs/data_catalog.md](docs/data_catalog.md) for a full column-level description of every Gold layer view.
@@ -34,14 +40,6 @@ See [docs/data_catalog.md](docs/data_catalog.md) for a full column-level descrip
 
 #### Objective
 Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
-
-### BI: Analytics & Reporting (Data Analysis)
-
-#### Objective
-Develop SQL-based analytics to deliver detailed insights into:
-- **Customer Behavior**
-- **Product Performance**
-- **Sales Trends**
 
 ## How to Run
 
