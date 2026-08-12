@@ -1,3 +1,17 @@
+## v1.0.0 Gold Layer Views & Data Catalog (12th August 2026)
+
+- Added `ddl_gold.sql`, defining three business-ready views: `gold.dim_customers`, `gold.dim_products`, and `gold.fact_sales`
+- Generated surrogate keys (`customer_key`, `product_key`) via `ROW_NUMBER()`
+- `dim_customers` resolves gender using CRM as the primary source, falling back to ERP data when unavailable
+- `dim_products` filters `crm_prd_info` down to the current version of each product (`prd_end_dt IS NULL`)
+- `fact_sales` joins `crm_sales_details` to both dimensions via their surrogate keys
+- Added `tests/quality_check_gold.sql` to validate surrogate key uniqueness and fact-to-dimension connectivity
+- Added `docs/data_catalog.md`, documenting every column across the three gold layer views
+- Added `docs/data_model.png`, illustrating the gold layer's star schema
+- Updated `docs/data_flow.png` to include the gold layer, showing how each bronze/silver table feeds into `gold.fact_sales`, `gold.dim_customers`, and `gold.dim_products`
+- Replaced `docs/integration_model.png` with `docs/data_integration.png`, adding category labels for each table
+- Updated project structure
+
 ## v0.3.0 Silver Layer DDL, Load Procedure & Quality Checks (11th August 2026)
 
 - Added `ddl_silver.sql`, defining the six `silver` schema tables, each with a `dwh_create_date` audit column
@@ -18,6 +32,7 @@
 - Added `proc_load_bronze.sql`, a stored procedure (`bronze.load_bronze`) that truncates and reloads all six bronze tables from their source CSV files via `BULK INSERT`
 - Added error handling (`TRY`/`CATCH`) and per-table load timing to the load procedure
 - Added row count and sample data verification queries for the bronze layer
+- Updated project structure
 
 ## v0.1.0 Initial Setup (7th August 2026)
 
